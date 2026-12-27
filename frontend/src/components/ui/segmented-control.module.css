@@ -52,8 +52,8 @@
   display: none;
 }
 
-/* With collapseBelow="sm", a button that has an icon or short label shows that
-   instead of its full label on small screens. Kept here, in the component's own
+/* With collapseBelow, a button that has an icon or short label shows that
+   instead of its full label below that width. Kept here, in the component's own
    stylesheet, so the switch never depends on which stylesheet the page loads first. */
 @media (max-width: 640px) {
   .wrapper[data-collapse="sm"] .segment[data-seg-compact] [data-seg-content="full"] {
@@ -65,7 +65,22 @@
     display: inline-flex;
   }
 
-  .wrapper[data-collapse="sm"] .segment[data-seg-has-icon] {
+  .sm[data-collapse="sm"] .segment[data-seg-compact] {
+    padding: 0 var(--space-2);
+  }
+}
+
+@media (max-width: 767px) {
+  .wrapper[data-collapse="md"] .segment[data-seg-compact] [data-seg-content="full"] {
+    display: none;
+  }
+
+  .wrapper[data-collapse="md"] .segment[data-seg-compact] [data-seg-content="icon"],
+  .wrapper[data-collapse="md"] .segment[data-seg-compact] [data-seg-content="short"] {
+    display: inline-flex;
+  }
+
+  .sm[data-collapse="md"] .segment[data-seg-compact] {
     padding: 0 var(--space-2);
   }
 }

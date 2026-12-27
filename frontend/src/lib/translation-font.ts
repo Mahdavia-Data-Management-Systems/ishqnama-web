@@ -1,10 +1,11 @@
-import type { TranslationLang } from "@/components/scripture/ayah-block";
+import type { TranslationLang } from "@/lib/translation-map";
 
 /** The CSS variable each translation's text is set in (see globals.css). */
 const FONT_VARIABLE: Record<TranslationLang, string> = {
   urdu: "--font-urdu",
   hindi: "--font-hindi",
   english: "--font-display",
+  "roman-urdu": "--font-display",
 };
 
 /** Used when the variable cannot be read; the names globals.css and next/font declare. */
@@ -12,6 +13,7 @@ const FALLBACK_FAMILY: Record<TranslationLang, string> = {
   urdu: "Jameel Noori Nastaleeq",
   hindi: "Noto Serif Devanagari",
   english: "EB Garamond",
+  "roman-urdu": "EB Garamond",
 };
 
 /**
@@ -22,6 +24,7 @@ const SAMPLE_TEXT: Record<TranslationLang, string> = {
   urdu: "اردو",
   hindi: "हिन्दी",
   english: "Aa",
+  "roman-urdu": "Aa",
 };
 
 /** How long a reader waits for the font before the text is shown in a fallback font. */

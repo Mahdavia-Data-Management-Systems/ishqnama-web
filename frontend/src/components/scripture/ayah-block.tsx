@@ -13,23 +13,11 @@ import { FONT_SIZE_STEPS } from "@/config/reader-config";
 import type { DisplaySegment } from "@/hooks/use-chapter-verses";
 import type { JuzQuarter } from "@/data/juz-quarters";
 import type { RukuDto } from "@/types/api";
-import { escapeRegExp } from "@/lib/highlight-html";
-import { localizeNumber } from "@/lib/translation-map";
+import TranslationText from "@/components/scripture/translation-text";
+import { htmlLang, localizeNumber, type TranslationLang } from "@/lib/translation-map";
 import styles from "./ayah-block.module.css";
 
-export type TranslationLang = "urdu" | "hindi" | "english";
-
-function highlightText(text: string, query: string) {
-  const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
-  const parts = text.split(regex);
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <mark key={i} className={styles.searchHighlight}>{part}</mark>
-    ) : (
-      part
-    ),
-  );
-}
+export type { TranslationLang };
 
 interface AyahBlockProps {
   chapterNumber: number;
@@ -105,7 +93,7 @@ export default function AyahBlock({
         : "var(--font-display)";
 
   const isRtl = activeLang === "urdu";
-  const langCode = activeLang === "urdu" ? "ur" : activeLang === "hindi" ? "hi" : "en";
+  const langCode = htmlLang(activeLang);
 
   const hasExplanations = showTafseer && segments?.some((s) => s.explanation);
 
@@ -202,13 +190,13 @@ export default function AyahBlock({
                       }
                     }}
                   >
-                    {highlightQuery ? highlightText(seg.text, highlightQuery) : seg.text}
+                    <TranslationText text={seg.text} highlightQuery={highlightQuery} markClassName={styles.searchHighlight} />
                     {seg.explanation && <sup className={styles.segRef}>{i + 1}</sup>}
                     {" "}
                   </span>
                 ) : null,
               )
-            : highlightQuery ? highlightText(String(translation), highlightQuery) : translation}
+            : <TranslationText text={translation} highlightQuery={highlightQuery} markClassName={styles.searchHighlight} />}
         </div>
       )}
 

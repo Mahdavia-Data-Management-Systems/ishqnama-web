@@ -6,7 +6,7 @@ import { useIsAuthenticated } from "@azure/msal-react";
 import { useReaderSettings } from "@/context/reader-settings-context";
 import { useChapterVerses } from "@/hooks/use-chapter-verses";
 import { addHistoryEntry } from "@/lib/user-api";
-import type { TranslationLang } from "@/components/reader-toolbar";
+import { isTranslationLang, type TranslationLang } from "@/lib/translation-map";
 import QuranReaderClient from "@/components/scripture/quran-reader-client";
 
 interface Props {
@@ -23,7 +23,7 @@ export default function SuraReaderLoader({ suraNumber, suraName, prev, next }: P
 
   const qLang = searchParams.get("lang");
   const [lang, setLang] = useState<TranslationLang>(
-    qLang === "english" || qLang === "hindi" || qLang === "urdu" ? qLang : persistedLang,
+    isTranslationLang(qLang) ? qLang : persistedLang,
   );
 
   // Sync from persisted → local when settings sheet changes (skip if query param override is active)

@@ -6,7 +6,7 @@ import { useIsAuthenticated } from "@azure/msal-react";
 import { useReaderSettings } from "@/context/reader-settings-context";
 import { useRukuVerses } from "@/hooks/use-ruku-verses";
 import { addHistoryEntry } from "@/lib/user-api";
-import type { TranslationLang } from "@/components/reader-toolbar";
+import { isTranslationLang, type TranslationLang } from "@/lib/translation-map";
 import RukuHeader from "@/components/scripture/ruku-header";
 import QuranReaderClient from "@/components/scripture/quran-reader-client";
 
@@ -31,7 +31,7 @@ export default function JuzRukuReaderLoader({
 
   const qLang = searchParams.get("lang");
   const [lang, setLang] = useState<TranslationLang>(
-    qLang === "english" || qLang === "hindi" || qLang === "urdu" ? qLang : persistedLang,
+    isTranslationLang(qLang) ? qLang : persistedLang,
   );
 
   useEffect(() => {

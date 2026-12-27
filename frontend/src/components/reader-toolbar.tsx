@@ -6,10 +6,11 @@ import Icon from "@/components/ui/icon";
 import SegmentedControl from "@/components/ui/segmented-control";
 import { useReaderSettings } from "@/context/reader-settings-context";
 import { FONT_SIZE_STEPS } from "@/config/reader-config";
+import { TRANSLATION_LANG_OPTIONS, type TranslationLang } from "@/lib/translation-map";
 import styles from "./reader-toolbar.module.css";
 
 export type ReadingMode = "verse" | "continuous";
-export type TranslationLang = "urdu" | "hindi" | "english";
+export type { TranslationLang };
 
 interface ReaderToolbarProps {
   prev?: { href: string; name: string } | null;
@@ -29,12 +30,6 @@ interface ReaderToolbarProps {
 const modeOptions = [
   { label: "Verse by verse", value: "verse", icon: <Icon name="listBullet" size={14} />, ariaLabel: "Verse by verse" },
   { label: "Continuous", value: "continuous", icon: <Icon name="alignLeft" size={14} />, ariaLabel: "Continuous reading" },
-];
-
-const langOptions = [
-  { label: "English", value: "english", shortLabel: "En", ariaLabel: "English" },
-  { label: "हिन्दी", value: "hindi", shortLabel: "हि", ariaLabel: "हिन्दी" },
-  { label: "اردو", value: "urdu", shortLabel: "ار", ariaLabel: "اردو" },
 ];
 
 const FONT_MIN = 0;
@@ -86,11 +81,11 @@ export default function ReaderToolbar({
           )}
           {lang && onLangChange && (
             <SegmentedControl
-              options={langOptions}
+              options={TRANSLATION_LANG_OPTIONS}
               value={lang}
               onChange={(v) => onLangChange(v as TranslationLang)}
               size="sm"
-              collapseBelow="sm"
+              collapseBelow="md"
             />
           )}
           {/* Alone in the bar, it stays and keeps its label on the narrowest phones */}

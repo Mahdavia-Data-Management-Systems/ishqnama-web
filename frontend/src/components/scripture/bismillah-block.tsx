@@ -3,6 +3,8 @@ import TafseerHtml from "@/components/scripture/tafseer-html";
 import Icon from "@/components/ui/icon";
 import { FONT_SIZE_STEPS } from "@/config/reader-config";
 import type { DisplaySegment } from "@/hooks/use-chapter-verses";
+import TranslationText from "@/components/scripture/translation-text";
+import { htmlLang, type TranslationLang } from "@/lib/translation-map";
 import styles from "./bismillah-block.module.css";
 
 interface BismillahBlockProps {
@@ -12,7 +14,7 @@ interface BismillahBlockProps {
   segments?: DisplaySegment[];
   /** The reader's "Show takhreej on tafseer" setting. */
   showTakhreej?: boolean;
-  lang?: "urdu" | "english" | "hindi";
+  lang?: TranslationLang;
   fontScale?: number;
   className?: string;
   onClick?: () => void;
@@ -20,7 +22,7 @@ interface BismillahBlockProps {
 
 export default function BismillahBlock({ arabic, translation, segments, showTakhreej = true, lang = "urdu", fontScale = 1, className = "", onClick }: BismillahBlockProps) {
   const isRtl = lang === "urdu";
-  const langCode = isRtl ? "ur" : lang === "hindi" ? "hi" : "en";
+  const langCode = htmlLang(lang);
   const scale = (FONT_SIZE_STEPS[fontScale] ?? 100) / 100;
   const arabicSize = Math.max(1.625, 1.75 * scale);
   const translationSize = Math.max(1.1875, 1.5 * scale);
@@ -55,7 +57,7 @@ export default function BismillahBlock({ arabic, translation, segments, showTakh
             lineHeight: isRtl ? "var(--leading-urdu)" : undefined,
           }}
         >
-          {translation}
+          <TranslationText text={translation} />
         </div>
       )}
       {explained.length > 0 && (
