@@ -1,45 +1,10 @@
 import Link from "next/link";
-import { escapeRegExp, highlightHtml } from "@/lib/highlight-html";
+import TranslationText from "@/components/scripture/translation-text";
+import { highlightHtml } from "@/lib/highlight-html";
 import { flattenTakhreej } from "@/lib/tafseer-takhreej";
+import { htmlLang, type TranslationLang } from "@/lib/translation-map";
 import type { SearchResultDto } from "@/types/api";
 import styles from "./search-result-card.module.css";
-
-function highlightText(text: string, query: string) {
-  if (!query) return text;
-  const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
-  const parts = text.split(regex);
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <mark key={i} className={styles.highlight}>
-        {part}
-      </mark>
-    ) : (
-      part
-    ),
-  );
-}
-
-function trimTextAroundQuery(text: string, query: string, contextChars = 80): string {
-  if (!query || !text) return text;
-  const idx = text.toLowerCase().indexOf(query.toLowerCase());
-  if (idx === -1) return text;
-
-  let start = Math.max(0, idx - contextChars);
-  let end = Math.min(text.length, idx + query.length + contextChars);
-
-  if (start > 0) {
-    const ws = text.indexOf(" ", start);
-    if (ws !== -1 && ws < idx) start = ws + 1;
-  }
-  if (end < text.length) {
-    const ws = text.lastIndexOf(" ", end);
-    if (ws > idx + query.length) end = ws;
-  }
-
-  const prefix = start > 0 ? "\u2026" : "";
-  const suffix = end < text.length ? "\u2026" : "";
-  return prefix + text.slice(start, end) + suffix;
-}
 
 function trimHtmlAroundQuery(html: string, query: string, contextChars = 80): string {
   if (!query || !html) return html;
@@ -88,7 +53,7 @@ function trimHtmlAroundQuery(html: string, query: string, contextChars = 80): st
 interface SearchResultCardProps {
   result: SearchResultDto;
   query: string;
-  lang: string;
+  lang: TranslationLang;
   searchScope: string;
 }
 
@@ -100,7 +65,7 @@ export default function SearchResultCard({ result, query, lang, searchScope }: S
         ? "var(--font-hindi)"
         : "var(--font-display)";
   const isRtl = lang === "urdu";
-  const langCode = lang === "urdu" ? "ur" : lang === "hindi" ? "hi" : "en";
+  const langCode = htmlLang(lang);
 
   const textFragment = encodeURIComponent(query).replace(/-/g, "%2D");
   const showTafseer = searchScope === "both" || searchScope === "tafseer";
@@ -124,7 +89,11 @@ export default function SearchResultCard({ result, query, lang, searchScope }: S
           dir={isRtl ? "rtl" : undefined}
           lang={langCode}
         >
-          {highlightText(trimTextAroundQuery(result.translationText, query), query)}
+          <TranslationText
+            text={trimHtmlAroundQuery(result.translationText, query)}
+            highlightQuery={query}
+            markClassName={styles.highlight}
+          />
         </p>
       )}
       {result.explanation && (

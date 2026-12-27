@@ -34,6 +34,8 @@ import { versePlaylist } from "@/lib/recitation-playlist";
 import { recitationById } from "@/config/recitation";
 import { localizeNumber } from "@/lib/translation-map";
 import { suras } from "@/data/suras";
+import TranslationText from "@/components/scripture/translation-text";
+import { htmlLang } from "@/lib/translation-map";
 import styles from "./quran-reader-client.module.css";
 
 interface Props {
@@ -433,7 +435,7 @@ export default function QuranReaderClient({
           ? verse.segments.map((s) => s.text).filter(Boolean).join(" ")
           : undefined;
         const isRtl = lang === "urdu";
-        const langCode = isRtl ? "ur" : lang === "hindi" ? "hi" : "en";
+        const langCode = htmlLang(lang);
         const scale = (FONT_SIZE_STEPS[fontScale] ?? 100) / 100;
         const translationSize = Math.max(1.1875, 1.5 * scale);
         const tafseerSize = Math.max(1, 1.125 * scale);
@@ -522,13 +524,13 @@ export default function QuranReaderClient({
                             }
                           }}
                         >
-                          {seg.text}
+                          <TranslationText text={seg.text} />
                           {seg.explanation && <sup className={styles.popupSegRef}>{i + 1}</sup>}
                           {" "}
                         </span>
                       ) : null,
                     )
-                  : translation}
+                  : <TranslationText text={translation} />}
               </div>
             )}
             {hasExplanations && (

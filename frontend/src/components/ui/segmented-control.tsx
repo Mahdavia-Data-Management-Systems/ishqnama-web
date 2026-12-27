@@ -18,11 +18,11 @@ interface SegmentedControlProps {
   size?: "sm" | "md";
   className?: string;
   /**
-   * Below the named breakpoint ("sm" is 640px) a button shows its icon and short label
+   * Below the named breakpoint ("sm" is 640px, "md" is 768px) a button shows its icon and short label
    * instead of its full label, when it has one; the aria-label still names it in full.
    * Left out, the full label shows at every width.
    */
-  collapseBelow?: "sm";
+  collapseBelow?: "sm" | "md";
 }
 
 export default function SegmentedControl({
@@ -47,7 +47,6 @@ export default function SegmentedControl({
           aria-label={option.ariaLabel}
           onClick={() => onChange(option.value)}
           className={`${styles.segment} ${value === option.value ? styles.active : ""}`}
-          {...(option.icon ? { "data-seg-has-icon": "" } : {})}
           {...(option.icon || option.shortLabel ? { "data-seg-compact": "" } : {})}
         >
           {option.icon && <span data-seg-content="icon">{option.icon}</span>}

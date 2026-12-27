@@ -13,6 +13,7 @@ import {
 } from "@/config/readiness-copy";
 import type { ReadingMode, TranslationLang } from "./reader-toolbar";
 import { lockPageScroll } from "@/lib/page-scroll-lock";
+import { TRANSLATION_LANG_OPTIONS } from "@/lib/translation-map";
 import styles from "./settings-sheet.module.css";
 
 /** Why a change may not be saved yet; null when nothing needs saying. */
@@ -59,12 +60,6 @@ interface SettingsSheetProps {
 const modeOptions = [
   { label: "Verse by verse", value: "verse" },
   { label: "Continuous", value: "continuous" },
-];
-
-const langOptions = [
-  { label: "English", value: "english" },
-  { label: "हिन्दी", value: "hindi" },
-  { label: "اردو", value: "urdu" },
 ];
 
 export default function SettingsSheet({
@@ -174,9 +169,10 @@ export default function SettingsSheet({
             <div className={`${styles.group} ${styles.inlineGroup}`}>
               <label className={styles.label}>Translation language</label>
               <SegmentedControl
-                options={langOptions}
+                options={TRANSLATION_LANG_OPTIONS}
                 value={lang}
                 onChange={(v) => onLangChange(v as TranslationLang)}
+                collapseBelow="sm"
               />
             </div>
 

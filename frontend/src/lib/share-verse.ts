@@ -1,4 +1,5 @@
 import { suras } from "@/data/suras";
+import { plainTranslation } from "@/lib/translation-text";
 
 /**
  * Where a shared verse link opens: the verse's chapter or its ruku within the
@@ -60,7 +61,7 @@ export function shareHeading(target: ShareTarget): string {
  */
 export function buildShareText({ target, translation }: ShareTextInput): string {
   const lines = [shareHeading(target)];
-  const body = translation?.trim();
+  const body = translation && plainTranslation(translation).trim();
   if (body) lines.push(body);
   return `${lines.join("\n")}\n`;
 }

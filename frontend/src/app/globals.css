@@ -357,6 +357,15 @@ input, textarea, select {
   text-align: left;
 }
 
+/* ── Superscript ──
+   Honorifics in the English translation and tafseer. No line height of its own, so a line
+   holding one stays as far from its neighbours as any other. */
+sup {
+  font-size: 0.6em;
+  line-height: 0;
+  letter-spacing: 0.02em;
+}
+
 /* ── Hairline separators ── */
 .hairline-gold {
   border: none;

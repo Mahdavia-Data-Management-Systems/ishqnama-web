@@ -11,6 +11,7 @@ import SectionHeading from "@/components/navigation/section-heading";
 import SearchResultCard from "@/components/search-result-card";
 import { searchQuran } from "@/lib/api";
 import { trackEvent } from "@/lib/telemetry";
+import { getTranslationId, TRANSLATION_LANG_OPTIONS, type TranslationLang } from "@/lib/translation-map";
 import type { SearchResultDto } from "@/types/api";
 import styles from "./page.module.css";
 
@@ -20,37 +21,19 @@ const tabOptions = [
   { label: "Tafseer", value: "tafseer", ariaLabel: "Tafseer" },
 ];
 
-const langOptions = [
-  { label: "English", value: "english", ariaLabel: "English" },
-  { label: "हिन्दी", value: "hindi", ariaLabel: "हिन्दी" },
-  { label: "اردو", value: "urdu", ariaLabel: "اردو" },
-];
-
-const placeholders: Record<string, string> = {
+const placeholders: Record<TranslationLang, string> = {
   urdu: "قرآنی ترجمہ یا تفسیر میں تلاش کریں",
   english: "Search in quranic translation or explanation",
+  "roman-urdu": "Qurani tarjuma ya tafseer mein talash karein",
   hindi: "कुरानी अनुवाद या तफ़सीर में खोजें",
 };
-
-function getTranslationId(lang: string): number {
-  switch (lang) {
-    case "english":
-      return 1;
-    case "urdu":
-      return 2;
-    case "hindi":
-      return 3;
-    default:
-      return 2;
-  }
-}
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState("both");
-  const [lang, setLangState] = useState("urdu");
+  const [lang, setLangState] = useState<TranslationLang>("urdu");
 
-  const setLang = (l: string) => {
+  const setLang = (l: TranslationLang) => {
     setLangState(l);
     setQuery("");
   };
@@ -149,7 +132,7 @@ export default function SearchPage() {
           <SearchField
             value={query}
             onChange={handleQueryChange}
-            placeholder={placeholders[lang] ?? "Search the Quran"}
+            placeholder={placeholders[lang]}
             autoFocus
             inputStyle={{ fontFamily: inputFontFamily }}
             dir={inputDir}
@@ -158,7 +141,7 @@ export default function SearchPage() {
 
         <div className={styles.filters}>
           <SegmentedControl options={tabOptions} value={tab} onChange={setTab} />
-          <SegmentedControl options={langOptions} value={lang} onChange={setLang} />
+          <SegmentedControl options={TRANSLATION_LANG_OPTIONS} value={lang} onChange={(v) => setLang(v as TranslationLang)} collapseBelow="sm" />
         </div>
 
         <div className={styles.results}>
