@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ListView from "@/app/lists/view/list-view";
 import ListsProvider from "@/context/lists-context";
@@ -104,6 +104,12 @@ function renderPage() {
       </ListsProvider>
     </SignInPromptProvider>,
   );
+}
+
+/** The confirmation's own Make a copy button, which shares its name with the one in the page's header. */
+function confirmCopy() {
+  const dialog = screen.getByRole("heading", { name: LISTS_COPY.copyTitle }).parentElement!.parentElement!;
+  fireEvent.click(within(dialog).getByRole("button", { name: LISTS_COPY.makeCopy }));
 }
 
 describe("a shared list", () => {
@@ -218,6 +224,8 @@ describe("a shared list", () => {
     renderPage();
 
     fireEvent.click(await screen.findByRole("button", { name: LISTS_COPY.makeCopy }));
+    expect(copyList).not.toHaveBeenCalled();
+    confirmCopy();
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/lists/edit/?id=cOpy00000001"));
     expect(copyList).toHaveBeenCalledWith("fEatured0001", expect.anything());
   });
@@ -229,6 +237,8 @@ describe("a shared list", () => {
     renderPage();
 
     fireEvent.click(await screen.findByRole("button", { name: LISTS_COPY.makeCopy }));
+    expect(copyList).not.toHaveBeenCalled();
+    confirmCopy();
     expect(await screen.findByText(LISTS_COPY.copyFailed)).toBeTruthy();
     expect(router.push).not.toHaveBeenCalled();
   });
